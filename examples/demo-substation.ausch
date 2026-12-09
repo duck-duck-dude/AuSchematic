@@ -1,0 +1,1083 @@
+{
+  "format": "auschematic",
+  "version": 1,
+  "name": "Demo substation",
+  "company": "Example Co.",
+  "sheets": [
+    {
+      "id": "sh1",
+      "name": "MV single-line",
+      "paper": "A3",
+      "border": true,
+      "titleBlock": {
+        "title": "MV feeder single-line",
+        "drawingNo": "DEMO-001",
+        "revision": "A",
+        "drawnBy": "AuSchematic demo",
+        "checkedBy": "",
+        "date": "2026-12-09"
+      },
+      "items": [
+        {
+          "id": "d1",
+          "kind": "symbol",
+          "symbolId": "ld.grid",
+          "x": 80,
+          "y": 40,
+          "rot": 0
+        },
+        {
+          "id": "d2",
+          "kind": "text",
+          "x": 92,
+          "y": 30,
+          "text": "33 kV network",
+          "size": 3.5
+        },
+        {
+          "id": "d3",
+          "kind": "symbol",
+          "symbolId": "jn.busbar",
+          "x": 40,
+          "y": 50,
+          "rot": 0,
+          "tag": "-BB1"
+        },
+        {
+          "id": "d4",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 40
+            },
+            {
+              "x": 80,
+              "y": 50
+            }
+          ]
+        },
+        {
+          "id": "d5",
+          "kind": "symbol",
+          "symbolId": "sw.disc1p",
+          "x": 80,
+          "y": 60,
+          "rot": 0,
+          "tag": "-Q1"
+        },
+        {
+          "id": "d7",
+          "kind": "symbol",
+          "symbolId": "tl.recloser",
+          "x": 80,
+          "y": 90,
+          "rot": 0,
+          "tag": "-Q2",
+          "label": "630 A"
+        },
+        {
+          "id": "d8",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 80
+            },
+            {
+              "x": 80,
+              "y": 90
+            }
+          ]
+        },
+        {
+          "id": "d9",
+          "kind": "symbol",
+          "symbolId": "tl.ct",
+          "x": 80,
+          "y": 120,
+          "rot": 0,
+          "tag": "-T1",
+          "label": "400/1 A"
+        },
+        {
+          "id": "d10",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 110
+            },
+            {
+              "x": 80,
+              "y": 120
+            }
+          ]
+        },
+        {
+          "id": "d11",
+          "kind": "symbol",
+          "symbolId": "pr.oc",
+          "x": 120,
+          "y": 120,
+          "rot": 0,
+          "tag": "-F1"
+        },
+        {
+          "id": "d12",
+          "kind": "symbol",
+          "symbolId": "pr.ef",
+          "x": 150,
+          "y": 120,
+          "rot": 0,
+          "tag": "-F2"
+        },
+        {
+          "id": "d13",
+          "kind": "symbol",
+          "symbolId": "pr.ar",
+          "x": 180,
+          "y": 120,
+          "rot": 0,
+          "tag": "-F3"
+        },
+        {
+          "id": "d14",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 90,
+              "y": 130
+            },
+            {
+              "x": 100,
+              "y": 130
+            },
+            {
+              "x": 100,
+              "y": 115
+            },
+            {
+              "x": 115,
+              "y": 115
+            }
+          ]
+        },
+        {
+          "id": "d15",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 120,
+          "y": 115,
+          "rot": 0
+        },
+        {
+          "id": "d16",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 125,
+              "y": 115
+            },
+            {
+              "x": 145,
+              "y": 115
+            }
+          ]
+        },
+        {
+          "id": "d17",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 150,
+          "y": 115,
+          "rot": 0
+        },
+        {
+          "id": "d18",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 155,
+              "y": 115
+            },
+            {
+              "x": 175,
+              "y": 115
+            }
+          ]
+        },
+        {
+          "id": "d19",
+          "kind": "symbol",
+          "symbolId": "jn.corner",
+          "x": 180,
+          "y": 115,
+          "rot": 90
+        },
+        {
+          "id": "d20",
+          "kind": "polyline",
+          "pts": [
+            {
+              "x": 190,
+              "y": 130
+            },
+            {
+              "x": 200,
+              "y": 130
+            },
+            {
+              "x": 200,
+              "y": 100
+            },
+            {
+              "x": 85,
+              "y": 100
+            }
+          ],
+          "sw": 0.25,
+          "dash": true
+        },
+        {
+          "id": "d21",
+          "kind": "text",
+          "x": 140,
+          "y": 98,
+          "text": "trip / reclose",
+          "size": 2.5
+        },
+        {
+          "id": "d22",
+          "kind": "symbol",
+          "symbolId": "tr.dyn",
+          "x": 80,
+          "y": 160,
+          "rot": 0,
+          "tag": "-T2",
+          "label": "33/0.415 kV\n1000 kVA Dyn11"
+        },
+        {
+          "id": "d24",
+          "kind": "cable",
+          "pts": [
+            {
+              "x": 72,
+              "y": 158
+            },
+            {
+              "x": 90,
+              "y": 152
+            }
+          ],
+          "cableNo": "-W1",
+          "size": "3x1x185 mm²",
+          "type": "XLPE 33 kV"
+        },
+        {
+          "id": "d25",
+          "kind": "symbol",
+          "symbolId": "jn.multi4",
+          "x": 80,
+          "y": 190,
+          "rot": 0
+        },
+        {
+          "id": "d26",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 200
+            },
+            {
+              "x": 80,
+              "y": 205
+            }
+          ]
+        },
+        {
+          "id": "d27",
+          "kind": "symbol",
+          "symbolId": "cb.1p",
+          "x": 80,
+          "y": 205,
+          "rot": 0,
+          "tag": "-Q3",
+          "label": "1600 A ACB"
+        },
+        {
+          "id": "d28",
+          "kind": "symbol",
+          "symbolId": "jn.busbar",
+          "x": 40,
+          "y": 235,
+          "rot": 0,
+          "tag": "-BB2"
+        },
+        {
+          "id": "d29",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 225
+            },
+            {
+              "x": 80,
+              "y": 235
+            }
+          ]
+        },
+        {
+          "id": "d30",
+          "kind": "symbol",
+          "symbolId": "cb.1p",
+          "x": 40,
+          "y": 240,
+          "rot": 0,
+          "tag": "-Q4",
+          "label": "Feeder 1"
+        },
+        {
+          "id": "d31",
+          "kind": "symbol",
+          "symbolId": "cb.1p",
+          "x": 60,
+          "y": 240,
+          "rot": 0,
+          "tag": "-Q5",
+          "label": "Feeder 2"
+        },
+        {
+          "id": "d32",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 40,
+              "y": 235
+            },
+            {
+              "x": 40,
+              "y": 240
+            }
+          ]
+        },
+        {
+          "id": "d33",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 60,
+              "y": 235
+            },
+            {
+              "x": 60,
+              "y": 240
+            }
+          ]
+        },
+        {
+          "id": "d34",
+          "kind": "symbol",
+          "symbolId": "tl.vt",
+          "x": 120,
+          "y": 60,
+          "rot": 0,
+          "tag": "-T3",
+          "label": "33/0.11 kV"
+        },
+        {
+          "id": "d35",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 55
+            },
+            {
+              "x": 120,
+              "y": 55
+            },
+            {
+              "x": 120,
+              "y": 60
+            }
+          ]
+        },
+        {
+          "id": "d36",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 80,
+          "y": 55,
+          "rot": 270
+        },
+        {
+          "id": "d37",
+          "kind": "symbol",
+          "symbolId": "tl.arrester",
+          "x": 120,
+          "y": 145,
+          "rot": 0,
+          "tag": "-F4"
+        },
+        {
+          "id": "d38",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 85,
+              "y": 145
+            },
+            {
+              "x": 120,
+              "y": 145
+            }
+          ]
+        },
+        {
+          "id": "d39",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 80,
+          "y": 145,
+          "rot": 270
+        },
+        {
+          "id": "d40",
+          "kind": "text",
+          "x": 30,
+          "y": 275,
+          "text": "Single-line diagram, MV feeder with recloser and pole-mounted transformer",
+          "size": 3
+        },
+        {
+          "id": "d42",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 50
+            },
+            {
+              "x": 80,
+              "y": 55
+            }
+          ]
+        },
+        {
+          "id": "d43",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 150
+            },
+            {
+              "x": 80,
+              "y": 160
+            }
+          ]
+        },
+        {
+          "id": "d45",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 185
+            },
+            {
+              "x": 80,
+              "y": 190
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sh2",
+      "name": "Motor starter",
+      "paper": "A3",
+      "border": true,
+      "titleBlock": {
+        "title": "Motor starter -M1",
+        "drawingNo": "DEMO-002",
+        "revision": "A",
+        "drawnBy": "AuSchematic demo",
+        "checkedBy": "",
+        "date": "2026-12-09"
+      },
+      "items": [
+        {
+          "id": "d46",
+          "kind": "text",
+          "x": 22,
+          "y": 41.2,
+          "text": "L1",
+          "size": 3.5
+        },
+        {
+          "id": "d47",
+          "kind": "text",
+          "x": 22,
+          "y": 51.2,
+          "text": "L2",
+          "size": 3.5
+        },
+        {
+          "id": "d48",
+          "kind": "text",
+          "x": 22,
+          "y": 61.2,
+          "text": "L3",
+          "size": 3.5
+        },
+        {
+          "id": "d49",
+          "kind": "text",
+          "x": 22,
+          "y": 226.2,
+          "text": "N",
+          "size": 3.5
+        },
+        {
+          "id": "d50",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 30,
+              "y": 40
+            },
+            {
+              "x": 55,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "id": "d51",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 60,
+          "y": 40,
+          "rot": 0
+        },
+        {
+          "id": "d52",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 65,
+              "y": 40
+            },
+            {
+              "x": 145,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "id": "d53",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 150,
+          "y": 40,
+          "rot": 0
+        },
+        {
+          "id": "d54",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 155,
+              "y": 40
+            },
+            {
+              "x": 220,
+              "y": 40
+            }
+          ]
+        },
+        {
+          "id": "d55",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 30,
+              "y": 50
+            },
+            {
+              "x": 65,
+              "y": 50
+            }
+          ]
+        },
+        {
+          "id": "d56",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 70,
+          "y": 50,
+          "rot": 0
+        },
+        {
+          "id": "d57",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 75,
+              "y": 50
+            },
+            {
+              "x": 220,
+              "y": 50
+            }
+          ]
+        },
+        {
+          "id": "d58",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 30,
+              "y": 60
+            },
+            {
+              "x": 75,
+              "y": 60
+            }
+          ]
+        },
+        {
+          "id": "d59",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 80,
+          "y": 60,
+          "rot": 0
+        },
+        {
+          "id": "d60",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 85,
+              "y": 60
+            },
+            {
+              "x": 220,
+              "y": 60
+            }
+          ]
+        },
+        {
+          "id": "d61",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 60,
+              "y": 45
+            },
+            {
+              "x": 60,
+              "y": 75
+            }
+          ]
+        },
+        {
+          "id": "d62",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 70,
+              "y": 55
+            },
+            {
+              "x": 70,
+              "y": 75
+            }
+          ]
+        },
+        {
+          "id": "d63",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 65
+            },
+            {
+              "x": 80,
+              "y": 75
+            }
+          ]
+        },
+        {
+          "id": "d64",
+          "kind": "symbol",
+          "symbolId": "cb.tm3p",
+          "x": 60,
+          "y": 75,
+          "rot": 0,
+          "tag": "-Q1",
+          "label": "16 A"
+        },
+        {
+          "id": "d65",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 60,
+              "y": 95
+            },
+            {
+              "x": 60,
+              "y": 110
+            }
+          ]
+        },
+        {
+          "id": "d66",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 70,
+              "y": 95
+            },
+            {
+              "x": 70,
+              "y": 110
+            }
+          ]
+        },
+        {
+          "id": "d67",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 95
+            },
+            {
+              "x": 80,
+              "y": 110
+            }
+          ]
+        },
+        {
+          "id": "d68",
+          "kind": "symbol",
+          "symbolId": "sw.cont3p",
+          "x": 60,
+          "y": 110,
+          "rot": 0,
+          "tag": "-K1"
+        },
+        {
+          "id": "d69",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 60,
+              "y": 130
+            },
+            {
+              "x": 60,
+              "y": 145
+            }
+          ]
+        },
+        {
+          "id": "d70",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 70,
+              "y": 130
+            },
+            {
+              "x": 70,
+              "y": 145
+            }
+          ]
+        },
+        {
+          "id": "d71",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 130
+            },
+            {
+              "x": 80,
+              "y": 145
+            }
+          ]
+        },
+        {
+          "id": "d72",
+          "kind": "symbol",
+          "symbolId": "co.ol3",
+          "x": 60,
+          "y": 145,
+          "rot": 0,
+          "tag": "-F1",
+          "label": "9-13 A"
+        },
+        {
+          "id": "d73",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 60,
+              "y": 165
+            },
+            {
+              "x": 60,
+              "y": 185
+            },
+            {
+              "x": 65,
+              "y": 185
+            },
+            {
+              "x": 65,
+              "y": 195
+            }
+          ]
+        },
+        {
+          "id": "d74",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 70,
+              "y": 165
+            },
+            {
+              "x": 70,
+              "y": 195
+            }
+          ]
+        },
+        {
+          "id": "d75",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 80,
+              "y": 165
+            },
+            {
+              "x": 80,
+              "y": 185
+            },
+            {
+              "x": 75,
+              "y": 185
+            },
+            {
+              "x": 75,
+              "y": 195
+            }
+          ]
+        },
+        {
+          "id": "d76",
+          "kind": "cable",
+          "pts": [
+            {
+              "x": 55,
+              "y": 182
+            },
+            {
+              "x": 90,
+              "y": 172
+            }
+          ],
+          "cableNo": "-W2",
+          "size": "4G2.5 mm²",
+          "type": "H07RN-F"
+        },
+        {
+          "id": "d77",
+          "kind": "symbol",
+          "symbolId": "mc.m3pe",
+          "x": 70,
+          "y": 195,
+          "rot": 0,
+          "tag": "-M1",
+          "label": "5.5 kW"
+        },
+        {
+          "id": "d78",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 150,
+              "y": 45
+            },
+            {
+              "x": 150,
+              "y": 75
+            }
+          ]
+        },
+        {
+          "id": "d79",
+          "kind": "symbol",
+          "symbolId": "cc.thermnc",
+          "x": 150,
+          "y": 75,
+          "rot": 0,
+          "tag": "-F1"
+        },
+        {
+          "id": "d80",
+          "kind": "symbol",
+          "symbolId": "cc.estop",
+          "x": 150,
+          "y": 95,
+          "rot": 0,
+          "tag": "-S0"
+        },
+        {
+          "id": "d81",
+          "kind": "symbol",
+          "symbolId": "cc.pbnc",
+          "x": 150,
+          "y": 115,
+          "rot": 0,
+          "tag": "-S1"
+        },
+        {
+          "id": "d82",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 150,
+          "y": 140,
+          "rot": 270
+        },
+        {
+          "id": "d84",
+          "kind": "symbol",
+          "symbolId": "cc.pbno",
+          "x": 150,
+          "y": 145,
+          "rot": 0,
+          "tag": "-S2"
+        },
+        {
+          "id": "d85",
+          "kind": "symbol",
+          "symbolId": "jn.tee",
+          "x": 150,
+          "y": 170,
+          "rot": 270
+        },
+        {
+          "id": "d86",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 155,
+              "y": 140
+            },
+            {
+              "x": 175,
+              "y": 140
+            },
+            {
+              "x": 175,
+              "y": 145
+            }
+          ]
+        },
+        {
+          "id": "d87",
+          "kind": "symbol",
+          "symbolId": "cc.no",
+          "x": 175,
+          "y": 145,
+          "rot": 0,
+          "tag": "-K1"
+        },
+        {
+          "id": "d88",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 175,
+              "y": 165
+            },
+            {
+              "x": 175,
+              "y": 170
+            },
+            {
+              "x": 155,
+              "y": 170
+            }
+          ]
+        },
+        {
+          "id": "d89",
+          "kind": "symbol",
+          "symbolId": "co.ac",
+          "x": 150,
+          "y": 175,
+          "rot": 0,
+          "tag": "-K1"
+        },
+        {
+          "id": "d90",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 150,
+              "y": 195
+            },
+            {
+              "x": 150,
+              "y": 225
+            }
+          ]
+        },
+        {
+          "id": "d91",
+          "kind": "wire",
+          "pts": [
+            {
+              "x": 30,
+              "y": 225
+            },
+            {
+              "x": 220,
+              "y": 225
+            }
+          ]
+        },
+        {
+          "id": "d92",
+          "kind": "symbol",
+          "symbolId": "jn.dot",
+          "x": 150,
+          "y": 225,
+          "rot": 0
+        },
+        {
+          "id": "d93",
+          "kind": "text",
+          "x": 110,
+          "y": 245,
+          "text": "Direct-on-line motor starter with control circuit",
+          "size": 3
+        }
+      ]
+    }
+  ],
+  "customSymbols": []
+}

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AuSchematic</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%230a2a8a'/%3E%3Cpath d='M3 8h3l2-4 2 8 2-4h1' stroke='%23fff' fill='none' stroke-width='1.5'/%3E%3C/svg%3E" />
+  </head>
+  <body>
+    <header class="appbar">
+      <div class="brand">Au<span>Schematic</span></div>
+      <nav class="menu" id="menu">
+        <button data-cmd="new" title="New project">New</button>
+        <button data-cmd="open" title="Open project (Ctrl+O)">Open…</button>
+        <button data-cmd="save" title="Save project (Ctrl+S)">Save</button>
+        <button data-cmd="saveAs" title="Save a copy under a new name">Save as…</button>
+        <span class="sep"></span>
+        <button data-cmd="undo" title="Undo (Ctrl+Z)">Undo</button>
+        <button data-cmd="redo" title="Redo (Ctrl+Y)">Redo</button>
+        <span class="sep"></span>
+        <button data-cmd="exportSvg" title="Export the current sheet as SVG">Export SVG</button>
+        <button data-cmd="print" title="Print or save as PDF">Print / PDF</button>
+      </nav>
+      <nav class="tabs" id="mainTabs" role="tablist">
+        <button role="tab" data-view="schematic" class="active">Schematic</button>
+        <button role="tab" data-view="symbols">Symbol creator</button>
+        <button role="tab" data-view="project">Project &amp; reports</button>
+      </nav>
+      <div class="projname" id="projName"></div>
+    </header>
+
+    <main>
+      <section class="view active" id="view-schematic">
+        <aside class="left">
+          <div class="toolbar" id="toolbar"></div>
+          <div class="library">
+            <input type="search" id="libSearch" placeholder="Search symbols…" />
+            <div id="libList" class="liblist"></div>
+          </div>
+        </aside>
+        <div class="center">
+          <div class="canvaswrap" id="canvasWrap">
+            <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
+              <g id="paperLayer"></g>
+              <g id="itemLayer"></g>
+              <g id="overlayLayer"></g>
+            </svg>
+          </div>
+          <div class="sheetbar">
+            <div class="sheettabs" id="sheetTabs"></div>
+            <div class="status" id="status"></div>
+          </div>
+        </div>
+        <aside class="right" id="props"></aside>
+      </section>
+
+      <section class="view" id="view-symbols"></section>
+      <section class="view" id="view-project"></section>
+    </main>
+
+    <div id="printArea" aria-hidden="true"></div>
+    <input type="file" id="fileInput" accept=".ausch,.json,application/json" hidden />
+    <div id="toast" class="toast"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
