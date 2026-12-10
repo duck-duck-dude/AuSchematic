@@ -34,7 +34,8 @@ function shiftY(p: Prim, dy: number): Prim {
   switch (p.t) {
     case 'line': return { ...p, y1: p.y1 + dy, y2: p.y2 + dy };
     case 'rect': return { ...p, y: p.y + dy };
-    case 'circle': return { ...p, cy: p.cy + dy };
+    case 'circle':
+    case 'arc': return { ...p, cy: p.cy + dy };
     case 'poly': return { ...p, pts: p.pts.map((v, i) => (i % 2 ? v + dy : v)) };
     case 'text': return { ...p, y: p.y + dy };
     case 'path': return p;
@@ -148,7 +149,8 @@ add({ id: 'tm.plugsock', name: 'Plug and socket', category: 'Terminals & connect
 }
 add({ id: 'tm.chassis', name: 'Frame / chassis', category: 'Terminals & connectors', prims: [L(0, 0, 0, 5), L(-4, 5, 4, 5), L(-4, 5, -5.5, 7.5), L(0, 5, -1.5, 7.5), L(4, 5, 2.5, 7.5)], conns: [{ x: 0, y: 0 }] });
 add({ id: 'tm.equip', name: 'Equipotential bonding', category: 'Terminals & connectors', prims: [L(0, 0, 0, 3), G([-4, 9, 4, 9, 0, 3], true)], conns: [{ x: 0, y: 0 }] });
-add({ id: 'tm.feearth', name: 'Functional earth (noiseless)', category: 'Terminals & connectors', prims: [L(0, 0, 0, 5), ...earth(5), P('M -5 3 A 6 6 0 0 0 5 3')], conns: [{ x: 0, y: 0 }] });
+// IEC 60417-5018 / IEC 60617 S00201: the earth symbol enclosed by a semicircle open at the top.
+add({ id: 'tm.feearth', name: 'Functional earth, FE (noiseless)', category: 'Terminals & connectors', prims: [L(0, 0, 0, 5), ...earth(5), P('M -6 5 A 6 6 0 0 0 6 5')], conns: [{ x: 0, y: 0 }], tagPos: { x: 8, y: 6 } });
 
 // ---------------- Cables (multi-line conventions) ----------------
 add({ id: 'cb.shield', name: 'Screened cable (3 cores)', category: 'Cables', junction: true, prims: [L(0, 0, 0, 20), L(5, 0, 5, 20), L(10, 0, 10, 20), P('M -2.5 10 A 7.5 2.5 0 1 0 12.5 10 A 7.5 2.5 0 1 0 -2.5 10', false), L(12.5, 10, 15, 10), L(15, 10, 15, 13), ...earth(13, 15)], conns: [0, 5, 10].flatMap((x) => [{ x, y: 0 }, { x, y: 20 }]) });
@@ -207,12 +209,14 @@ add({ id: 'pa.indcore', name: 'Inductor with iron core', category: 'Passive comp
 
 // ---------------- Converters ----------------
 const conv = (id: string, name: string, a: string, b: string, prefix = 'T', extra: Prim[] = []) =>
-  add({ id, name, category: 'Converters', tagPrefix: prefix, prims: [L(0, 0, 0, 2.5), R(-7.5, 2.5, 15, 15), L(-7.5, 17.5, 7.5, 2.5), T(-3.5, 8.5, a, 3.5), T(3.5, 15.5, b, 3.5), L(0, 17.5, 0, 20), ...extra], conns: IO, tagPos: { x: 10, y: 10 } });
+  add({ id, name, category: 'Converters', tagPrefix: prefix, prims: [L(0, 0, 0, 2.5), R(-7.5, 2.5, 15, 15), L(-7.5, 17.5, 7.5, 2.5), T(-3.5, 8.5, a, 3.5), ...(b ? [T(3.5, 15.5, b, 3.5)] : []), L(0, 17.5, 0, 20), ...extra], conns: IO, tagPos: { x: 10, y: 10 } });
 conv('cv.rect', 'Rectifier (AC/DC)', '~', '=');
 conv('cv.inv', 'Inverter (DC/AC)', '=', '~');
 conv('cv.dcdc', 'DC/DC converter', '=', '=');
 conv('cv.vfd', 'Frequency converter / VFD', '~', 'f~', 'T');
-conv('cv.psu', 'Power supply unit', '~', '24V=', 'G');
+// DC output drawn as the IEC 60417-5031 direct-current sign: a solid line over a dashed one
+const dcSign = (x: number, y: number): Prim[] => [L(x - 2.5, y, x + 2.5, y), L(x - 2.5, y + 1.6, x - 1.4, y + 1.6), L(x - 0.55, y + 1.6, x + 0.55, y + 1.6), L(x + 1.4, y + 1.6, x + 2.5, y + 1.6)];
+conv('cv.psu', 'Power supply unit', '~', '', 'G', dcSign(3.5, 12.6));
 add({ id: 'cv.ups', name: 'UPS', category: 'Converters', tagPrefix: 'G', prims: [L(0, 0, 0, 2.5), R(-7.5, 2.5, 15, 15), T(0, 11.3, 'UPS', 3.6), L(0, 17.5, 0, 20)], conns: IO, tagPos: { x: 10, y: 10 } });
 add({ id: 'cv.softstart', name: 'Soft starter', category: 'Converters', tagPrefix: 'T', prims: [L(0, 0, 0, 2.5), R(-7.5, 2.5, 15, 15), G([-4, 14, 4, 14, 4, 6], true), L(0, 17.5, 0, 20)], conns: IO, tagPos: { x: 10, y: 10 } });
 

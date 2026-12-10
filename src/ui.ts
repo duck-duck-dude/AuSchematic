@@ -30,3 +30,40 @@ export function download(name: string, text: string, type = 'application/json'):
 export function safeFileName(s: string): string {
   return s.replace(/[^\w\- .]+/g, '_').trim() || 'project';
 }
+
+/**
+ * A small modal question with your own buttons. Resolves with the value of
+ * the button pressed, or '' when closed with Esc or a click outside.
+ */
+export function ask(title: string, text: string, buttons: { label: string; value: string; kind?: 'primary' | 'danger' }[]): Promise<string> {
+  return new Promise((resolve) => {
+    const back = document.createElement('div');
+    back.className = 'askback';
+    back.innerHTML = `<div class="askbox" role="dialog" aria-modal="true"><h3></h3><p></p><div class="btnrow">${buttons
+      .map((b, i) => `<button data-i="${i}" class="${b.kind ?? ''}">${b.label.replace(/</g, '&lt;')}</button>`)
+      .join('')}</div></div>`;
+    back.querySelector('h3')!.textContent = title;
+    back.querySelector('p')!.textContent = text;
+    const done = (v: string) => {
+      back.remove();
+      window.removeEventListener('keydown', onKey, true);
+      resolve(v);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation();
+        done('');
+      }
+    };
+    back.addEventListener('mousedown', (e) => {
+      if (e.target === back) done('');
+    });
+    back.addEventListener('click', (e) => {
+      const i = (e.target as HTMLElement).closest<HTMLElement>('[data-i]')?.dataset.i;
+      if (i !== undefined) done(buttons[Number(i)].value);
+    });
+    window.addEventListener('keydown', onKey, true);
+    document.body.appendChild(back);
+    back.querySelector<HTMLElement>('.primary, button')?.focus();
+  });
+}

@@ -10,35 +10,27 @@
     <header class="appbar">
       <div class="brand">Au<span>Schematic</span></div>
       <nav class="menu" id="menu">
-        <button data-cmd="new" title="New project">New</button>
-        <button data-cmd="open" title="Open project (Ctrl+O)">Open…</button>
-        <button data-cmd="save" title="Save project (Ctrl+S)">Save</button>
-        <button data-cmd="saveAs" title="Save a copy under a new name">Save as…</button>
-        <span class="sep"></span>
-        <button data-cmd="undo" title="Undo (Ctrl+Z)">Undo</button>
-        <button data-cmd="redo" title="Redo (Ctrl+Y)">Redo</button>
-        <span class="sep"></span>
-        <button data-cmd="exportSvg" title="Export the current sheet as SVG">Export SVG</button>
-        <button data-cmd="print" title="Print or save as PDF">Print / PDF</button>
+        <button data-cmd="undo" class="qa" title="Undo (Ctrl+Z)" aria-label="Undo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+        <button data-cmd="redo" class="qa" title="Redo (Ctrl+Y)" aria-label="Redo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14l5-5-5-5"/><path d="M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
       </nav>
       <nav class="tabs" id="mainTabs" role="tablist">
+        <button id="fileTab" class="filetab" title="File: new, open, save, print and export">File</button>
+        <button role="tab" data-view="project">Project Overview</button>
+        <button role="tab" data-view="parts">Parts</button>
         <button role="tab" data-view="schematic" class="active">Schematic</button>
-        <button role="tab" data-view="symbols">Symbol creator</button>
-        <button role="tab" data-view="project">Project &amp; reports</button>
+        <button role="tab" data-view="symbols" id="symTab" hidden title="Symbol creator"><span class="tablabel">Symbol creator</span><span class="tabx" data-close-sym title="Close the symbol creator">×</span></button>
       </nav>
       <div class="projname" id="projName"></div>
+      <button class="settingsbtn" data-cmd="settings" id="settingsBtn" title="Settings: dark mode and keyboard shortcuts">⚙ Settings</button>
     </header>
 
+    <section id="backstage" class="backstage" hidden></section>
     <main>
       <section class="view active" id="view-schematic">
-        <aside class="left">
-          <div class="toolbar" id="toolbar"></div>
-          <div class="library">
-            <input type="search" id="libSearch" placeholder="Search symbols…" />
-            <div id="libList" class="liblist"></div>
-          </div>
-        </aside>
+        <div class="dock" id="dockLeft" data-side="left"></div>
+        <div class="dock-split" id="splitLeft" data-side="left" title="Drag to resize"></div>
         <div class="center">
+          <div class="toolbar hstrip" id="toolbar"></div>
           <div class="canvaswrap" id="canvasWrap">
             <svg id="canvas" xmlns="http://www.w3.org/2000/svg">
               <g id="paperLayer"></g>
@@ -47,14 +39,30 @@
             </svg>
           </div>
           <div class="sheetbar">
-            <div class="sheettabs" id="sheetTabs"></div>
+            <div class="curpage" id="curPage"></div>
             <div class="status" id="status"></div>
+            <div class="gridctl" id="gridCtl"></div>
           </div>
         </div>
-        <aside class="right" id="props"></aside>
+        <div class="dock-split" id="splitRight" data-side="right" title="Drag to resize"></div>
+        <div class="dock" id="dockRight" data-side="right"></div>
       </section>
 
+      <!-- dockable panels; the dock layout moves them into place -->
+      <div id="panelStore" hidden>
+        <div class="dock-panel pagenav" id="pageNav"></div>
+        <div class="dock-panel library" id="libraryPanel">
+          <div class="libtop">
+            <div class="libsearch"><input type="text" id="libSearch" placeholder="Search symbols…" autocomplete="off" /><button id="libClear" title="Clear search (Esc)" hidden>×</button></div>
+            <button id="libCollapse" class="libcollapse" title="Collapse all categories">Collapse all</button>
+          </div>
+          <div id="libList" class="liblist"></div>
+        </div>
+        <div class="dock-panel right" id="props"></div>
+      </div>
+
       <section class="view" id="view-symbols"></section>
+      <section class="view" id="view-parts"></section>
       <section class="view" id="view-project"></section>
     </main>
 
