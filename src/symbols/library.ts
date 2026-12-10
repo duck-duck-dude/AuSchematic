@@ -60,15 +60,27 @@ function slashes(x: number, y: number, n: number): Prim[] {
   return out;
 }
 
+/**
+ * Protection relays have an unnamed connection point in the middle of each
+ * side, so wires can come in wherever suits the drawing; name them per
+ * instance with the connection point labels.
+ */
+const RELAY_SIDES = (halfW: number, halfH: number): ConnPoint[] => [
+  { x: 0, y: 0 },
+  { x: halfW, y: halfH },
+  { x: 0, y: 2 * halfH },
+  { x: -halfW, y: halfH },
+];
+
 function relayBox(id: string, name: string, fn: string): SymbolDef {
   return {
     id,
     name,
     category: 'Protection relays',
     tagPrefix: 'F',
-    prims: [L(0, 0, 0, 5), R(-10, 5, 20, 10), T(0, 11.3, fn, 4.2), L(0, 15, 0, 20)],
-    conns: [{ x: 0, y: 0, name: 'in' }, { x: 0, y: 20, name: 'out' }],
-    tagPos: { x: 12, y: 8 },
+    prims: [R(-10, 0, 20, 10), T(0, 6.4, fn, 4.2)],
+    conns: RELAY_SIDES(10, 5),
+    tagPos: { x: 11, y: -2.5 },
   };
 }
 
@@ -173,6 +185,37 @@ add(relayBox('pr.freq', 'Frequency relay (81)', 'f<>'));
 add(relayBox('pr.ar', 'Auto-reclose relay (79)', 'O→I'));
 add(relayBox('pr.therm', 'Thermal overload relay (49)', 'θ>'));
 add(relayBox('pr.trip', 'Trip / lockout relay (86)', 'LO'));
+add(relayBox('pr.sync', 'Synchronism check relay (25)', 'Δφ'));
+add(relayBox('pr.rp', 'Reverse power relay (32)', 'P←'));
+add(relayBox('pr.nps', 'Negative sequence relay (46)', 'I2>'));
+add(relayBox('pr.bf', 'Breaker failure relay (50BF)', 'BF'));
+add(relayBox('pr.voc', 'Voltage-restrained overcurrent (51V)', 'I>U'));
+add(relayBox('pr.diffT', 'Transformer differential (87T)', 'IdT>'));
+add(relayBox('pr.diffB', 'Busbar differential (87B)', 'IdB>'));
+add(relayBox('pr.diffL', 'Line differential (87L)', 'IdL>'));
+// Generic ANSI device: a circle with the device number, set by the Rating line.
+add({
+  id: 'pr.ansi',
+  name: 'Generic ANSI relay (editable number)',
+  category: 'Protection relays',
+  tagPrefix: 'F',
+  prims: [C(0, 5, 5), T(0, 5.95, '{rating}', 2.7)],
+  conns: RELAY_SIDES(5, 5),
+  tagPos: { x: 6, y: -2.5 },
+  rating: 'ANSI device no., e.g. 50/51, 87T, 21',
+  ratingDefault: '50/51',
+});
+add({
+  id: 'pr.ansibox',
+  name: 'Multifunction relay (editable ANSI list)',
+  category: 'Protection relays',
+  tagPrefix: 'F',
+  prims: [R(-15, 0, 30, 10), T(0, 6.1, '{rating}', 3)],
+  conns: RELAY_SIDES(15, 5),
+  tagPos: { x: 16, y: -2.5 },
+  rating: 'ANSI functions, e.g. 50/51 50N/51N 79',
+  ratingDefault: '50/51 50N/51N',
+});
 
 // ---------------- Transformers ----------------
 add({ id: 'tr.2w', name: 'Transformer, two-winding', category: 'Transformers', tagPrefix: 'T', prims: [L(0, 0, 0, 4), C(0, 10, 6), C(0, 19, 6), L(0, 25, 0, 30)], conns: [{ x: 0, y: 0, name: 'HV' }, { x: 0, y: 30, name: 'LV' }], tagPos: { x: 8, y: 15 } });
@@ -193,6 +236,39 @@ add({ id: 'ld.lamp', name: 'Lamp / indicator', category: 'Loads & sources', tagP
 add({ id: 'ld.grid', name: 'Network infeed / grid', category: 'Loads & sources', tagPrefix: '', prims: [R(-6, -12, 12, 8), L(-6, -12, 6, -4), L(-6, -4, 6, -12), L(0, -4, 0, 0)], conns: [{ x: 0, y: 0 }], tagPos: { x: 8, y: -8 } });
 
 export const BUILTIN_SYMBOLS: SymbolDef[] = [...defs, ...EXTENDED_SYMBOLS];
+
+/**
+ * Which built-in symbols take a Rating line, and the hint shown for it.
+ * Protection relays start with their ANSI device number, taken from the name.
+ */
+function ratingHint(d: SymbolDef): string | undefined {
+  const id = d.id;
+  if (d.category === 'Protection relays') return 'ANSI device no., e.g. 50/51';
+  if (d.category === 'Circuit breakers') return 'Trip rating, e.g. 16 A C or 250 A';
+  if (id === 'sw.hvcb' || id === 'sw.hvcbw') return 'Rating, e.g. 1250 A 25 kA';
+  if (id === 'tl.recloser' || id === 'tl.sectionaliser') return 'Trip / ANSI, e.g. 79 200 A';
+  if (id === 'pd.fuse' || id === 'pd.fuse3' || id === 'pd.dropout' || id === 'pd.fuseswitch') return 'Fuse rating, e.g. 63 A gG';
+  if (id === 'tl.arrester') return 'Rating, e.g. 10 kV 10 kA';
+  if (id === 'co.ol3') return 'Trip range, e.g. 9–13 A';
+  if (id === 'co.oc3') return 'Trip setting, e.g. 100 A';
+  if (d.category === 'Transformers') return 'Rating, e.g. 500 kVA 11/0.4 kV';
+  if (id === 'tl.ct' || id === 'tl.ct2') return 'Ratio / class, e.g. 600/5 A 5P20';
+  if (id === 'tl.vt' || id === 'tl.vtearth' || id === 'ss.cvt') return 'Ratio, e.g. 11000/110 V';
+  if (d.category === 'Converters' || d.category === 'Power sources') return 'Rating, e.g. 24 V DC 10 A';
+  if (id === 'ld.motor3' || id === 'ld.gen' || d.category === 'Machines') return 'Rating, e.g. 7.5 kW 400 V';
+  if (['ss.reactor', 'ss.shuntreactor', 'ss.capbank', 'ss.ner', 'ss.petersen', 'ss.linetrap'].includes(id)) return 'Rating, e.g. 5 MVAr';
+  if (d.category === 'Passive components') return 'Value, e.g. 10 kΩ';
+  if (id === 'co.ondelay' || id === 'co.offdelay') return 'Time, e.g. 5 s';
+  return undefined;
+}
+for (const d of BUILTIN_SYMBOLS) {
+  if (d.rating !== undefined) continue;
+  const hint = ratingHint(d);
+  if (hint === undefined) continue;
+  d.rating = hint;
+  const ansi = d.category === 'Protection relays' ? /\(([^)]+)\)\s*$/.exec(d.name)?.[1] : undefined;
+  if (ansi) d.ratingDefault = ansi;
+}
 
 export const CATEGORY_ORDER = [
   'Connections',

@@ -16,6 +16,9 @@ export function symbolThumb(def: SymbolDef, pad = 3): string {
 }
 
 const open = new Set<string>(['Connections', 'Circuit breakers']);
+/** While searching every matching category is open, except those closed during this search. */
+const closedInSearch = new Set<string>();
+let shownCats: string[] = [];
 
 export function renderLibrary(): void {
   const list = document.getElementById('libList')!;
@@ -31,6 +34,13 @@ export function renderLibrary(): void {
     const ib = CATEGORY_ORDER.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
   });
+  shownCats = order;
+  const isOpen = (cat: string) => (q ? !closedInSearch.has(cat) : open.has(cat));
+  (document.getElementById('libClear') as HTMLButtonElement).hidden = !q;
+  const btn = document.getElementById('libCollapse') as HTMLButtonElement;
+  const anyOpen = order.some(isOpen);
+  btn.textContent = anyOpen ? 'Collapse all' : 'Expand all';
+  btn.title = anyOpen ? 'Collapse all categories' : 'Expand all categories';
   const armed = editor.tool === 'place' ? editor.placing?.symbolId : undefined;
   list.innerHTML = order
     .map((cat) => {
@@ -38,20 +48,53 @@ export function renderLibrary(): void {
         .get(cat)!
         .map((s) => `<div class="libitem${armed === s.id ? ' armed' : ''}" draggable="true" data-sym="${esc(s.id)}" title="${esc(s.name)} — drag onto the sheet or click, then click to place">${symbolThumb(s)}<span>${esc(s.name)}</span></div>`)
         .join('');
-      return `<details class="libcat" data-cat="${esc(cat)}" ${q || open.has(cat) ? 'open' : ''}><summary>${esc(cat)} <small>(${cats.get(cat)!.length})</small></summary><div class="libgrid">${items}</div></details>`;
+      return `<details class="libcat" data-cat="${esc(cat)}" ${isOpen(cat) ? 'open' : ''}><summary>${esc(cat)} <small>(${cats.get(cat)!.length})</small></summary><div class="libgrid">${items}</div></details>`;
     })
     .join('') || '<p class="hint">No symbols match.</p>';
 }
 
 export function mountLibrary(): void {
   const list = document.getElementById('libList')!;
-  document.getElementById('libSearch')!.addEventListener('input', renderLibrary);
+  const search = document.getElementById('libSearch') as HTMLInputElement;
+  search.addEventListener('input', () => {
+    closedInSearch.clear();
+    renderLibrary();
+  });
+  const clear = () => {
+    search.value = '';
+    closedInSearch.clear();
+    renderLibrary();
+  };
+  search.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && search.value) {
+      e.stopPropagation();
+      clear();
+    }
+  });
+  document.getElementById('libClear')!.addEventListener('click', () => {
+    clear();
+    search.focus();
+  });
+  document.getElementById('libCollapse')!.addEventListener('click', () => {
+    const searching = !!search.value.trim();
+    const anyOpen = list.querySelector('details[open]') !== null;
+    for (const cat of shownCats) {
+      if (searching) anyOpen ? closedInSearch.add(cat) : closedInSearch.delete(cat);
+      else anyOpen ? open.delete(cat) : open.add(cat);
+    }
+    renderLibrary();
+  });
   list.addEventListener('toggle', (e) => {
     const d = e.target as HTMLDetailsElement;
     const cat = d.dataset.cat;
     if (!cat) return;
-    if (d.open) open.add(cat);
+    if ((document.getElementById('libSearch') as HTMLInputElement).value.trim()) {
+      if (d.open) closedInSearch.delete(cat);
+      else closedInSearch.add(cat);
+    } else if (d.open) open.add(cat);
     else open.delete(cat);
+    const btn = document.getElementById('libCollapse')!;
+    btn.textContent = list.querySelector('details[open]') ? 'Collapse all' : 'Expand all';
   }, true);
   list.addEventListener('dragstart', (e) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>('[data-sym]');

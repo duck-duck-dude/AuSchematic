@@ -1,7 +1,8 @@
 // Project state, undo/redo history and autosave.
-import { clone, newProject, newSheet, type Item, type Project, type Sheet, type SymbolDef } from './model';
+import { clone, newProject, newSheet, type SheetKind, type Item, type Project, type Sheet, type SymbolDef } from './model';
 import { BUILTIN_SYMBOLS } from './symbols/library';
 import { parseProject } from './io';
+import { pruneDevices } from './devices';
 
 const AUTOSAVE_KEY = 'auschematic.autosave';
 const HISTORY_LIMIT = 200;
@@ -14,6 +15,8 @@ class Store {
   selection = new Set<string>();
   dirty = false;
   fileHandle: unknown = null;
+  /** Name of the file the project was last opened from or saved to. */
+  fileName = '';
   private undoStack: string[] = [];
   private redoStack: string[] = [];
   private listeners = new Set<Listener>();
@@ -108,6 +111,7 @@ class Store {
     this.undoStack = [];
     this.redoStack = [];
     this.fileHandle = fileHandle;
+    this.fileName = '';
     this.dirty = false;
     this.scheduleAutosave();
     this.emit();
@@ -119,16 +123,33 @@ class Store {
     this.emit();
   }
 
-  addSheet(): void {
-    const s = newSheet(this.project.sheets.length + 1);
+  /** Move a sheet to a new position in the page order. */
+  moveSheet(id: string, to: number): void {
+    const from = this.project.sheets.findIndex((s) => s.id === id);
+    if (from < 0 || to === from) return;
+    this.change((p) => {
+      const [s] = p.sheets.splice(from, 1);
+      p.sheets.splice(Math.max(0, Math.min(to, p.sheets.length)), 0, s);
+    });
+  }
+
+  addSheet(kind: SheetKind = 'schematic', open = true, at?: number): void {
+    const n = this.project.sheets.filter((x) => (x.kind ?? 'schematic') === 'schematic').length + 1;
+    const s = newSheet(n, kind);
+    if (kind === 'bom') s.bomLayout = 'device';
     // carry the project-level title block fields across
     const cur = this.sheet.titleBlock;
     s.titleBlock.drawnBy = cur.drawnBy;
     s.titleBlock.checkedBy = cur.checkedBy;
     s.paper = this.sheet.paper;
     s.portrait = this.sheet.portrait;
-    this.change((p) => p.sheets.push(s));
-    this.setSheet(s.id);
+    s.titleBlock.drawingNo = cur.drawingNo;
+    s.titleBlock.revision = cur.revision;
+    // title pages go first, lists go last, unless a position is given
+    const lastSchematic = this.project.sheets.reduce((acc, x, i) => ((x.kind ?? 'schematic') === 'schematic' ? i : acc), -1);
+    const pos = at ?? (kind === 'title' ? 0 : kind === 'schematic' && lastSchematic >= 0 ? lastSchematic + 1 : this.project.sheets.length);
+    this.change((p) => p.sheets.splice(pos, 0, s));
+    if (open) this.setSheet(s.id);
   }
 
   duplicateSheet(id: string): void {
@@ -144,7 +165,10 @@ class Store {
   deleteSheet(id: string): void {
     if (this.project.sheets.length <= 1) return;
     const idx = this.project.sheets.findIndex((s) => s.id === id);
-    this.change((p) => p.sheets.splice(idx, 1));
+    this.change((p) => {
+      p.sheets.splice(idx, 1);
+      pruneDevices(p);
+    });
     this.setSheet(this.project.sheets[Math.max(0, idx - 1)].id);
   }
 
